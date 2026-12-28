@@ -7,7 +7,7 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` from any web se
 
 ## The live shop
 
-The site is plain HTML, CSS and JavaScript with no build step. On its own https address it uses a Neon Postgres database for stock, accounts, jobs and shopping cards. `vercel.json` passes `/api/auth` and `/api/data` to Neon, so sign-in cookies belong to this site. Opened on localhost or in a preview, it runs as a demo.
+The site is plain HTML, CSS and JavaScript with no build step. On its own https address it uses a Neon Postgres database for stock, accounts, jobs and shopping cards. `api/auth.js` and `vercel.json` pass `/api/auth` and `/api/data` to Neon, so sign-in cookies belong to this site. Opened on localhost or in a preview, it runs as a demo.
 
 - `db/schema.sql` tables, access rules and the functions that move money
 - `db/seed.sql` the 29 products and opening stock
