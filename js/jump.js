@@ -1,0 +1,20 @@
+/* Anything added to the trolley jumps into the smiley bag. The logo catches it, or a bag pops up when the logo is covered. */
+const jump = { x: innerWidth / 2, y: innerHeight / 2, el: null };
+addEventListener('pointerdown', e => { jump.x = e.clientX; jump.y = e.clientY; jump.el = e.target; }, true);
+addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const r = document.activeElement?.getBoundingClientRect(); if (r) { jump.x = r.left + r.width / 2; jump.y = r.top + r.height / 2; jump.el = document.activeElement; } } }, true);
+function jumpIn(ps) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate) return; ps = ps.filter(Boolean).slice(0, 5); if (!ps.length) return;
+  const logo = document.querySelector('.top .logo'), L = logo?.getBoundingClientRect(), cx = L ? L.left + L.width / 2 : 0, cy = L ? L.top + L.height / 2 : 0, seen = L && L.width && L.top > -10 && logo.contains(document.elementFromPoint(cx, cy)) || (L && document.elementFromPoint(cx, cy)?.closest?.('.top a'));
+  const bag = document.createElement('div'), size = seen ? L.width : 104, bx = seen ? L.left : innerWidth / 2 - 52, by = seen ? L.top : innerHeight - 178; bag.innerHTML = BAG; bag.setAttribute('aria-hidden', 'true'); bag.className = 'jbag';
+  const h = seen ? L.height : 116; Object.assign(bag.style, { left: bx + 'px', top: by + 'px', width: size + 'px', height: h + 'px' }); document.body.append(bag); if (seen) logo.style.visibility = 'hidden';
+  if (!seen) bag.animate([{ transform: 'translateY(190px)' }, { transform: 'translateY(-10px)', offset: .75 }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
+  const box = jump.el?.closest?.('.pc,.tile,.stage,.ri,.bi,.row,.ln,.sp,.irow,.lr'), im = box?.matches('.stage') ? box.querySelector('.fp.on img') : box?.querySelector('.sph img, img'), R = ps.length === 1 && im?.getBoundingClientRect(), from = R && R.width > 8 && R.bottom > 0 && R.top < innerHeight ? R : null;
+  const tx = bx + size / 2, mouth = by + h * .32; let left = ps.length;
+  ps.forEach((p, i) => {
+    const n = document.createElement('div'), w = from ? Math.min(from.width, 220) : 74, H = from ? Math.min(from.height, 240) : 88, sx = from ? from.left + from.width / 2 : jump.x, sy = from ? from.top + from.height / 2 : jump.y; n.className = 'jpk'; n.setAttribute('aria-hidden', 'true');
+    if (p.img) { const g = new Image(); g.src = p.img; g.alt = ''; n.append(g); } else n.innerHTML = pack(p);
+    Object.assign(n.style, { left: sx - w / 2 + 'px', top: sy - H / 2 + 'px', width: w + 'px', height: H + 'px' }); document.body.append(n);
+    const dx = tx - sx, end = size * .5 / Math.max(w, H * .8), up = Math.max(8 - sy + 10, Math.min(mouth - sy - (seen ? 34 : 150), -90)), s2 = Math.max(end, seen ? .3 : .55), done = () => { n.remove(); bag.animate([{ transform: 'none' }, { transform: 'scale(1.22,.8) translateY(8%)', offset: .3 }, { transform: 'scale(.92,1.14) translateY(-5%)', offset: .62 }, { transform: 'none' }], { duration: 330, easing: 'ease-out' }); try { navigator.vibrate?.(18); } catch {} if (!--left) setTimeout(() => { if (seen) { logo.style.visibility = ''; bag.remove(); } else bag.animate([{ transform: 'none' }, { transform: 'translateY(200px)' }], { duration: 240, delay: 180, easing: 'ease-in', fill: 'forwards' }).onfinish = () => bag.remove(); }, 340); };
+    const a = n.animate([{ transform: 'none', easing: 'ease-out' }, { transform: 'scale(1.1,.88) translateY(6%)', offset: .13, easing: 'cubic-bezier(.2,.7,.4,1)' }, { transform: `translate(${dx * .55}px,${up}px) rotate(${dx < 0 ? -160 : 160}deg) scale(${(1 + s2) / 2})`, offset: .52, easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: `translate(${dx}px,${mouth - sy - size * .35}px) rotate(${dx < 0 ? -340 : 340}deg) scale(${s2})`, offset: .82, easing: 'ease-in' }, { transform: `translate(${dx}px,${mouth - sy + size * .3}px) rotate(${dx < 0 ? -360 : 360}deg) scale(${end * .75})` }], { duration: 820, delay: i * 130 + (seen ? 0 : 120), fill: 'both' }); a.onfinish = done; a.oncancel = done;
+  });
+}

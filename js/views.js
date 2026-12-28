@@ -32,9 +32,9 @@ function Home() {
     <${Foot} />`;
 }
 function Foot() {
-  const { cat, openPanel } = useShop(), S = cat.settings;
-  return html`<footer className="foot band"><div><${Bag} /></div><div><h3>Shop</h3><a href="#explore">Explore Store</a><a href="#quick">Quick Shop</a><a href="#ai">AI Shop</a><a href="#send">Send a shopper</a></div><div><h3>Your things</h3><button onClick=${() => openPanel('list')}>CHIKAFU List</button><button onClick=${() => openPanel('trolley')}>Trolley</button><a href="#card">My card and favourites</a><a href="#pick">Shopper sign-in</a><a href="#admin">Backstage</a></div>
-    <details className="cred"><summary>About this demo</summary><p>Products, prices and stock come from the store's own product list. Recipes are written for this demo and nutrition figures are samples. Brands belong to their owners and no endorsement is implied. No payment is taken. ZiG prices use US$1 = ZiG ${S.rate}${S.rateDate ? ', the Reserve Bank interbank mid rate on ' + S.rateDate : ''}.</p></details></footer>`;
+  const { cat, openPanel, s } = useShop(), S = cat.settings;
+  return html`<footer className="foot band"><div><${Bag} /></div><div><h3>Shop</h3><a href="#explore">Explore Store</a><a href="#quick">Quick Shop</a><a href="#ai">AI Shop</a><a href="#send">Send a shopper</a></div><div><h3>Your things</h3><button onClick=${() => openPanel('list')}>CHIKAFU List</button><button onClick=${() => openPanel('trolley')}>Trolley</button>${LIVE && html`<button onClick=${() => openPanel('account')}>${s.user ? 'My account' : 'Sign in'}</button>`}<a href="#card">My card and favourites</a><a href="#pick">Shopper sign-in</a><a href="#admin">Backstage</a></div>
+    <details className="cred"><summary>${LIVE ? 'About this shop' : 'About this demo'}</summary><p>Products, prices and stock come from the store's own product list. Nutrition figures are samples, so check the pack. Brands belong to their owners and no endorsement is implied. ${LIVE ? '' : 'This is a demo and no payment is taken. '} ZiG prices use US$1 = ZiG ${S.rate}${S.rateDate ? ', the Reserve Bank interbank mid rate on ' + S.rateDate : ''}.</p></details></footer>`;
 }
 
 function Aisles({ n }) {

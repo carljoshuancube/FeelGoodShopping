@@ -68,7 +68,7 @@ function plate(r) {
 }
 
 const IC = {
-  card: 'M3 6h18v12H3zM3 10h18M7 15h4', scan: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 8v8M12 8v8M16 8v8', person: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-5 4-7 8-7s8 2 8 7',
+  send: 'M4 12h11M11 7l5 5-5 5M20 5v14', card: 'M3 6h18v12H3zM3 10h18M7 15h4', scan: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 8v8M12 8v8M16 8v8', person: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-5 4-7 8-7s8 2 8 7',
   star: 'M12 4l2.400 5.200 5.600.6-4.200 3.800 1.200 5.600L12 16.400l-5 2.800 1.200-5.600L4 9.800l5.600-.6z', menu: 'M4 7h16M4 12h10M4 17h16', close: 'M6 6l12 12M18 6 6 18', chev: 'M9 5l7 7-7 7', left: 'M15 5l-7 7 7 7', right: 'M9 5l7 7-7 7', up: 'M5 15l7-7 7 7', down: 'M5 9l7 7 7-7',
   home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', walk: 'M3 20 9 4M21 20 15 4M12 6v2M12 12v2M12 18v2', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', chat: 'M4 5h16v11H10l-5 4v-4H4z',
   list: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01', cart: 'M3 4h2.500l2.500 11h10l2.500-8H7M9.500 20h.01M17 20h.01', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', check: 'M5 12.500l4.500 4.500L19 7.500',

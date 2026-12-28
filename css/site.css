@@ -386,3 +386,12 @@ html.wel,html.wel body{overflow:hidden}
 .pw{display:grid;gap:9px}.pcard{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;text-align:left;background:#fff;padding:11px 14px;min-height:62px;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.pcard span>*{display:block}.pcard .bagi{width:34px}.pcard[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink)}.form .pays button,.dr .pays button{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);padding:0 10px}.form .pays [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
 .amts{display:grid;grid-template-columns:1fr 1fr;gap:9px}.amts button{min-height:64px;background:#fff;font-weight:600;font-size:20px;box-shadow:inset 0 0 0 1.5px var(--line)}.amts [aria-pressed=true]{background:var(--yel);box-shadow:none}
 .cardp{overflow-x:clip}
+
+/* accounts and live shop */
+.lnk{min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:600;color:inherit}.ajob{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;color:var(--ink);text-decoration:none;padding:13px 18px;border-bottom:1px solid var(--line)}.ajob span>*{display:block}.ajob em{font-style:normal;font-weight:700;font-size:14px}
+.work{padding:0 14px 14px;display:grid;gap:10px;max-width:620px}.duty{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#ffffff14;padding:16px}.duty span>*{display:block}.pk0 .empty h2{color:#fff}.pk0 .empty .mut{color:#DDE8E1}.pk0 .empty .bagi{width:88px}.work .form{padding:0}.work .opt button,.work input,.work select{color:var(--ink)}.pk0 .btn.dk{background:#ffffff22}
+.ladm{grid-column:2/-1;display:grid;gap:10px;align-content:start;max-width:860px}.lrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#fff;padding:14px}.lrow>span{flex:1 1 220px}.lrow>span>*{display:block}.lrow label{width:120px;font-weight:600}@media(max-width:900px){.ladm{grid-column:auto}}
+
+/* packs jumping into the bag */
+.jpk,.jbag{position:fixed;pointer-events:none;transform-origin:50% 60%}.jpk{z-index:120}.jpk img,.jpk svg{width:100%;height:100%;object-fit:contain}.jbag{z-index:121;transform-origin:50% 100%}.jbag svg{width:100%;height:100%}
+.work .opt button[aria-pressed=true]{background:var(--y,#FFCC00);border-color:#FFCC00;font-weight:700}.bs nav button,.bs aside button{text-align:left}

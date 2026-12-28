@@ -1,14 +1,14 @@
 /* One shared state for the whole shop: trolley, CHIKAFU list, currency, catalogue. */
 const { useState, useEffect, useRef, useMemo, useContext, createContext, useSyncExternalStore } = React;
 const html = htm.bind(React.createElement);
-const KEY = 'smiley-bag-shop-2';
+const KEY = LIVE ? 'smiley-live-1' : 'smiley-bag-shop-2';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 
 function createStore() {
   const saved = load();
   let s = { cart: {}, recipes: {}, have: {}, extra: {}, cur: 'USD', who: {}, chat: [], draft: '', lite: null, menu: 'fold', cms: {}, ...saved, ...(window.claude?.hot?.data || {}) };
   const subs = new Set();
-  const persist = () => { const { cart, recipes, have, extra, cur, who, chat, draft, lite, menu, cmsLocal, me, myJob, learn, noCam, card, fav } = s; return { cart, recipes, have, extra, cur, who, chat: chat.slice(-20), draft, lite, menu, cmsLocal, me, myJob, learn, noCam, card, fav }; };
+  const persist = () => { const { cart, recipes, have, extra, cur, who, chat, draft, lite, menu, cmsLocal, me, myJob, learn, noCam, card, fav, storeId, favFrom } = s; return { cart, recipes, have, extra, cur, who, chat: chat.slice(-20), draft, lite, menu, cmsLocal, me, myJob, learn, noCam, ...(LIVE ? { favFrom, storeId, fav } : { card, fav }) }; };
   const set = f => { s = { ...s, ...(typeof f === 'function' ? f(s) : f) }; try { localStorage.setItem(KEY, JSON.stringify(persist())); } catch {} subs.forEach(x => x()); };
   window.claude?.hot?.snapshot?.(persist);
   return { get: () => s, set, sub: f => (subs.add(f), () => subs.delete(f)) };
@@ -50,7 +50,7 @@ function ShopProvider({ children }) {
   const s = useSyncExternalStore(store.sub, store.get);
   const [ui, setUi] = useState({ panel: null, toast: null });
   const cms = useMemo(() => ({ ...(s.cmsLocal || {}), ...s.cms }), [s.cmsLocal, s.cms]);
-  const cat = useMemo(() => applyCMS(cms), [cms]);
+  const cat = useMemo(() => liveCat(applyCMS(cms), s), [cms, s.stock, s.set]);
   const lines = useMemo(() => listLines(s, cat), [s.recipes, s.extra, s.have, s.cart, cat]);
   const tRef = useRef();
   const v = useMemo(() => {
@@ -64,9 +64,9 @@ function ShopProvider({ children }) {
     return {
       s, cat, lines, open, rows, money, toast, setQty, ui, cms, packsFor,
       count: rows.reduce((t, r) => t + r.q, 0), total: rows.reduce((t, r) => t + r.q * r.p.price, 0), saved: rows.reduce((t, r) => t + (r.p.was ? (r.p.was - r.p.price) * r.q : 0), 0),
-      add: (id, q = 1, quiet) => { const p = cat.byId[id]; if (!p || !p.stock) return; const was = store.get().cart; setQty(id, (was[id] || 0) + q); if (!quiet) toast((q > 1 ? q + ' x ' : '') + p.name + ' added', { t: 'Undo', f: () => store.set({ cart: was }) }); },
-      addMany: (items, label) => { const was = store.get().cart, cart = { ...was }; items.forEach(({ id, qty }) => { if (cat.byId[id]?.stock) cart[id] = Math.min(99, (cart[id] || 0) + qty); }); store.set({ cart }); toast(label, { t: 'Undo', f: () => store.set({ cart: was }) }); },
-      addList: () => { const was = store.get().cart, cart = { ...was }; let n = 0; open.forEach(l => { if (!l.p.stock) return; const q = packsFor(l); cart[l.p.id] = Math.min(99, (cart[l.p.id] || 0) + q); n += q; }); store.set({ cart }); toast(n + (n === 1 ? ' pack' : ' packs') + ' from your CHIKAFU list added', { t: 'Undo', f: () => store.set({ cart: was }) }); },
+      add: (id, q = 1, quiet) => { const p = cat.byId[id]; if (!p || !p.stock) return; const was = store.get().cart; setQty(id, (was[id] || 0) + q); jumpIn([p]); if (!quiet) toast((q > 1 ? q + ' x ' : '') + p.name + ' added', { t: 'Undo', f: () => store.set({ cart: was }) }); },
+      addMany: (items, label) => { const was = store.get().cart, cart = { ...was }; items.forEach(({ id, qty }) => { if (cat.byId[id]?.stock) cart[id] = Math.min(99, (cart[id] || 0) + qty); }); store.set({ cart }); jumpIn(items.map(i => cat.byId[i.id])); toast(label, { t: 'Undo', f: () => store.set({ cart: was }) }); },
+      addList: () => { const was = store.get().cart, cart = { ...was }; let n = 0; open.forEach(l => { if (!l.p.stock) return; const q = packsFor(l); cart[l.p.id] = Math.min(99, (cart[l.p.id] || 0) + q); n += q; }); store.set({ cart }); jumpIn(open.map(l => l.p)); toast(n + (n === 1 ? ' pack' : ' packs') + ' from your CHIKAFU list added', { t: 'Undo', f: () => store.set({ cart: was }) }); },
       setRecipe: (id, n) => store.set(o => { const recipes = { ...o.recipes }; n > 0 ? recipes[id] = Math.min(60, n) : delete recipes[id]; return { recipes }; }),
       toggleHave: k => store.set(o => ({ have: { ...o.have, [k]: !o.have[k] } })),
       setExtra: (id, q) => store.set(o => { const extra = { ...o.extra }; q > 0 ? extra[id] = q : delete extra[id]; return { extra }; }),
@@ -79,6 +79,7 @@ function ShopProvider({ children }) {
 /* Backstage saves: shared database when the page has one, this device otherwise */
 const cloud = { db: null, assets: null, downloads: null, sample: null };
 async function initCloud() {
+  if (LIVE) return live.start();
   if (!window.claude?.use) return;
   const get = async n => { try { cloud[n] = await claude.use(n); } catch { cloud[n] = null; } store.set({}); };
   get('sample'); get('downloads'); get('assets'); await get('db');
@@ -86,6 +87,7 @@ async function initCloud() {
   if (cloud.db) try { cloud.db.collection('cms').onSnapshot(q => { const cms = {}; q.docs.forEach(d => { cms[d.id] = d.data(); }); store.set({ cms }); }, () => {}); } catch {}
 }
 async function saveCMS(key, val) {
+  if (LIVE) return live.saveCMS(key, val);
   if (cloud.db) { const d = cloud.db.doc('cms/' + key); val ? await d.set(val) : await d.delete(); store.set(o => { const cms = { ...o.cms }; val ? cms[key] = val : delete cms[key]; return { cms }; }); }
   else store.set(o => { const c = { ...(o.cmsLocal || {}) }; val ? c[key] = val : delete c[key]; return { cmsLocal: c }; });
 }

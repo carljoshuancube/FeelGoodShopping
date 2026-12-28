@@ -3,15 +3,6 @@ const CRUMB = { drop: 'M10 1c5 7 8 10 8 14a8 8 0 0 1-16 0c0-4 3-7 8-14z', nut: '
 const metaOf = p => FEATURED[p.id] || { tone: p.tone, crumb: '#FFCC00', kind: 'chunk', title: p.label || p.name };
 const CRUMBS = Array.from({ length: 16 }, (_, i) => ({ l: (i * 37 + 7) % 100, t: (i * 53 + 11) % 92, s: 12 + (i * 29) % 26, d: 7 + (i * 13) % 7, r: (i * 71) % 360 }));
 
-/* the pack leaps from where it was tapped into the trolley */
-function flyTo(img, src) {
-  const to = document.querySelector('.pill.t'); if (!img || !to || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const a = img.getBoundingClientRect(), b = to.getBoundingClientRect(), n = new Image(); n.src = src; n.alt = '';
-  Object.assign(n.style, { position: 'fixed', left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', objectFit: 'contain', zIndex: 95, pointerEvents: 'none' }); document.body.append(n);
-  const x = b.left + b.width / 2 - a.left - a.width / 2, y = b.top + b.height / 2 - a.top - a.height / 2;
-  n.animate([{ transform: 'none' }, { transform: `translate(${x * .45}px,${y * .45 - 130}px) rotate(200deg) scale(.7)`, offset: .5 }, { transform: `translate(${x}px,${y}px) rotate(400deg) scale(.08)` }], { duration: 760, easing: 'cubic-bezier(.4,0,.5,1)' }).onfinish = () => { n.remove(); to.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }], { duration: 260 }); };
-}
-
 function Featured() {
   const { cat, s, money, add } = useShop(), list = cat.products.filter(p => p.featured && p.stock), n = list.length;
   const [i, setI] = useState(0), [play, setPlay] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches), hold = useRef(false), box = useRef(), [info, setInfo] = useState(false), drag = useRef(null), seen = useRef(false), moved = useRef(false);
@@ -23,7 +14,7 @@ function Featured() {
   if (!n) return null;
   const go1 = d => setI(x => x + d), step = d => { setPlay(false); go1(d); };
   const place = k => { let d = (((k - i) % n) + n) % n; if (d > n / 2) d -= n; return d; };
-  const grab = (p, e) => { flyTo(e.currentTarget.closest('.tile,.stage').querySelector(e.currentTarget.dataset.im || 'img'), p.img); add(p.id, 1); };
+  const grab = p => add(p.id, 1);
   return html`<section className="feat" aria-label="Featured products"><div className="stage" ref=${box} style=${{ background: bg[0] }} onPointerEnter=${() => hold.current = true} onPointerLeave=${() => hold.current = false} onFocus=${() => hold.current = true} onBlur=${() => hold.current = false}
       onKeyDown=${e => { e.key === 'ArrowRight' && step(1); e.key === 'ArrowLeft' && step(-1); }}
       onPointerDown=${e => { drag.current = e.clientX; moved.current = false; }} onPointerMove=${e => { if (drag.current === null) return; const dx = e.clientX - drag.current; if (Math.abs(dx) > 55) { step(dx < 0 ? 1 : -1); drag.current = e.clientX; moved.current = true; } }} onPointerUp=${() => drag.current = null} onPointerCancel=${() => drag.current = null}>

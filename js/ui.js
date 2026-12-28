@@ -82,7 +82,7 @@ function Fold({ state, set, view }) {
   useEffect(() => { if (out) first.current?.focus({ preventScroll: true }); setSure(false); }, [out]);
   const fold = () => { set('fold'); document.querySelector('.mb')?.focus(); }, after = () => innerWidth <= 1100 && set('fold');
   const cur = view.split('-')[0], It = ({ h, on, ic, t, d, b }) => { const inner = html`<${Ic} n=${ic} />${b > 0 && html`<span className="bdg">${b}</span>`}<span className="tx">${t}<small>${d}</small></span>`; return h ? html`<a href=${h} onClick=${after} aria-label=${t} aria-current=${on ? 'page' : undefined}>${inner}</a>` : html`<button onClick=${() => { after(); d !== undefined && it[t](); }} aria-label=${t}>${inner}</button>`; };
-  const it = { 'CHIKAFU List': () => openPanel('list'), Trolley: () => openPanel('trolley') }, deals = cat.products.filter(p => p.was).length;
+  const it = { 'CHIKAFU List': () => openPanel('list'), Trolley: () => openPanel('trolley'), Account: () => openPanel('account') }, deals = cat.products.filter(p => p.was).length;
   return html`${state === 'drawer' && html`<div className="fbk" onClick=${fold} />`}<nav id="fold" className=${'fold ' + (hide && state === 'rail' ? '' : out ? state : '')} aria-label="Menu" onKeyDown=${e => e.key === 'Escape' && fold()} inert=${out ? undefined : ''}>
     <button ref=${first} onClick=${fold} aria-label="Fold the menu away"><${Ic} n="close" /><span className="tx">Fold away</span></button>
     <button className="chv" onClick=${() => set(state === 'drawer' ? 'rail' : 'drawer')} aria-label=${state === 'drawer' ? 'Show icons only' : 'Show labels'}><${Ic} n="chev" /><span className="tx">Icons only</span></button><hr />
@@ -91,8 +91,9 @@ function Fold({ state, set, view }) {
     ${It({ h: '#explore', on: cur === 'explore', ic: 'walk', t: 'Explore Store', d: 'Walk the aisles' })}
     ${It({ h: '#quick', on: cur === 'quick', ic: 'grid', t: 'Quick Shop', d: deals + ' on offer' })}
     ${It({ h: '#ai', on: cur === 'ai', ic: 'chat', t: 'AI Shop', d: cloud.sample ? 'Claude is ready' : 'Built-in planner' })}<hr />
+    ${LIVE && It({ ic: 'person', t: 'Account', d: s.user ? s.user.name || s.user.email : 'Sign in or join', b: 0 })}
     ${It({ h: '#card', on: cur === 'card', ic: 'card', t: 'My card', d: money(cardOf(s).bal / 100) + ', ' + cardOf(s).pts + ' points' })}
-    ${It({ h: s.myJob && allJobs(s)[s.myJob] ? '#job-' + s.myJob : '#send', on: cur === 'send' || cur === 'job', ic: 'person', t: 'Send a shopper', d: s.myJob && allJobs(s)[s.myJob] ? STAGES[stageOf(allJobs(s)[s.myJob])]?.[1] || 'Closed' : 'Someone shops for you' })}
+    ${It({ h: s.myJob && allJobs(s)[s.myJob] ? '#job-' + s.myJob : '#send', on: cur === 'send' || cur === 'job', ic: 'send', t: 'Send a shopper', d: s.myJob && allJobs(s)[s.myJob] ? STAGES[stageOf(allJobs(s)[s.myJob])]?.[1] || 'Closed' : 'Someone shops for you' })}
     ${It({ ic: 'pot', t: 'CHIKAFU List', d: open.length ? open.length + ' still to find' : Object.keys(s.recipes).length ? 'All found' : 'No recipes yet', b: open.length })}
     ${It({ ic: 'cart', t: 'Trolley', d: count ? count + ' items, ' + money(total) : 'Empty', b: 0 })}<span className="gp" /><hr />
     ${It({ h: '#admin', ic: 'cog', t: 'Backstage', d: 'Edit prices and recipes' })}
