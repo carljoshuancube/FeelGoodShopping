@@ -402,3 +402,11 @@ html.wel,html.wel body{overflow:hidden}
 @media(min-width:801px){.hero{min-height:200px;height:calc(40svh - 40px)}.hero img.ps{object-position:50% 9%}.lead{min-height:92px;padding-block:14px}.lead h1{font-size:clamp(27px,3.4vw,46px)}.stage{min-height:min(600px,max(470px,calc(100svh - var(--hh))))}}
 @media(min-width:801px) and (max-height:760px){.fan{--h:30vh}.fti{font-size:clamp(31px,4.4vw,60px)}.fc{bottom:16px}.fc p{margin:2px 0 8px}}
 @media(min-width:1101px){.modes .ft{display:flex}}@media(min-width:1101px) and (max-width:1330px){.modes a{padding:0 11px;font-size:14px;gap:5px}.top{gap:8px}.top .pill.l .lb{display:none}}
+
+/* featured: the middle pack fills the stage, the words sit beside it */
+.stage{container-type:size}.fan{--w:43cqw;--h:95cqh}.rings i{top:50%}.fp{top:50%;pointer-events:none;transform:translate(calc(var(--d)*12.5cqw + var(--s)*15cqw),calc(-13cqh + var(--a)*var(--a)*1cqh)) rotate(calc(var(--d)*4deg)) scale(calc(.45 - var(--a)*.035))}
+.fp.on{transform:none}.fp span{display:grid;grid-template:100%/100%;place-items:center}.fp img{width:auto;max-width:100%;height:100%;max-height:100%;pointer-events:auto}.fp .pk{pointer-events:auto}@keyframes bobp{50%{transform:translateY(-1cqh) rotate(-1deg)}}
+@media(min-width:901px){.fh{left:max(18px,6.5cqw)}.fnote{left:max(18px,6.5cqw)}.fc{left:max(18px,6.5cqw);right:auto;width:min(31cqw,620px);text-align:left;padding:0;bottom:clamp(18px,5cqh,46px)}.fti{font-size:min(3.6cqw,9cqh,74px)!important;line-height:.95!important}.fti span{overflow-wrap:normal}.fnote{bottom:calc(5cqh + 210px)}}
+@media(max-width:900px){.fan{--w:80cqw;--h:63cqh}.fp,.rings i{top:39%}.fp{transform:translate(calc(var(--d)*30cqw + var(--s)*20cqw),calc(-3cqh + var(--a)*2cqh)) rotate(calc(var(--d)*5deg)) scale(calc(.55 - var(--a)*.05))}.fp.on{transform:none}.tile.more{display:grid;grid-column:span 2;aspect-ratio:auto}}
+@media(min-width:901px) and (max-width:1100px){.fh,.fc,.fnote{left:18px}}.tile.more{padding:10px}.tile.more b{font-size:clamp(12px,1.25vw,19px);overflow-wrap:normal}@media(max-width:900px){.tile.more b{font-size:clamp(14px,4vw,20px)}}
+@media(min-width:901px){.fti span{word-spacing:100vw}}
