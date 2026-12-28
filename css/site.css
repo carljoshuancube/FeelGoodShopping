@@ -395,3 +395,4 @@ html.wel,html.wel body{overflow:hidden}
 /* packs jumping into the bag */
 .jpk,.jbag{position:fixed;pointer-events:none;transform-origin:50% 60%}.jpk{z-index:120}.jpk img,.jpk svg{width:100%;height:100%;object-fit:contain}.jbag{z-index:121;transform-origin:50% 100%}.jbag svg{width:100%;height:100%}
 .work .opt button[aria-pressed=true]{background:var(--y,#FFCC00);border-color:#FFCC00;font-weight:700}.bs nav button,.bs aside button{text-align:left}
+.pin b{flex:none}.pin{gap:12px}
