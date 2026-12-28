@@ -2,7 +2,9 @@ function App() {
   const h = useHash(), ctx = useShop(), { ui, s, close } = ctx, over = /^([pr])-(.+)$/.exec(h), adm = h === 'admin';
   if (!over && !adm) nav.base = h;
   const view = nav.base, mode = view.split('-')[0], n = Math.max(1, Math.min(6, +view.split('-')[1] || 1)), arg = view.split('-')[1], out = s.menu !== 'fold', set = menu => store.set({ menu });
-  useEffect(() => { if (over || adm) return; if (mode === 'featured') setTimeout(() => { const e = document.querySelector('.stage'); e && scrollTo({ top: e.getBoundingClientRect().top + scrollY - document.querySelector('.top').offsetHeight, behavior: 'smooth' }); }, 60); else scrollTo(0, 0); }, [mode, adm ? 0 : n]);
+  const toFeat = () => setTimeout(() => { const e = document.querySelector('.stage'); e && scrollTo({ top: e.getBoundingClientRect().top + scrollY - document.querySelector('.top').offsetHeight, behavior: 'smooth' }); }, 60);
+  useEffect(() => { addEventListener('to-feat', toFeat); return () => removeEventListener('to-feat', toFeat); }, []);
+  useEffect(() => { if (over || adm) return; if (mode === 'featured') toFeat(); else scrollTo(0, 0); }, [mode, adm ? 0 : n]);
   useEffect(() => { close(); }, [h]);
   useEffect(() => { const f = () => ctx.openPanel('account'); addEventListener('reset-pass', f); return () => removeEventListener('reset-pass', f); }, []);
   useEffect(() => { const f = e => ctx.toast(e.detail || 'Not saved. Check your connection and try again.'); addEventListener('joberr', f); return () => removeEventListener('joberr', f); }, []);

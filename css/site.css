@@ -396,3 +396,9 @@ html.wel,html.wel body{overflow:hidden}
 .jpk,.jbag{position:fixed;pointer-events:none;transform-origin:50% 60%}.jpk{z-index:120}.jpk img,.jpk svg{width:100%;height:100%;object-fit:contain}.jbag{z-index:121;transform-origin:50% 100%}.jbag svg{width:100%;height:100%}
 .work .opt button[aria-pressed=true]{background:var(--y,#FFCC00);border-color:#FFCC00;font-weight:700}.bs nav button,.bs aside button{text-align:left}
 .pin b{flex:none}.pin{gap:12px}
+
+/* desktop: featured packs show on the first screen */
+.modes .ft{display:none}.modes .ft .ic{width:17px;height:17px}
+@media(min-width:801px){.hero{min-height:200px;height:calc(40svh - 40px)}.hero img.ps{object-position:50% 9%}.lead{min-height:92px;padding-block:14px}.lead h1{font-size:clamp(27px,3.4vw,46px)}.stage{min-height:min(600px,max(470px,calc(100svh - var(--hh))))}}
+@media(min-width:801px) and (max-height:760px){.fan{--h:30vh}.fti{font-size:clamp(31px,4.4vw,60px)}.fc{bottom:16px}.fc p{margin:2px 0 8px}}
+@media(min-width:1101px){.modes .ft{display:flex}}@media(min-width:1101px) and (max-width:1330px){.modes a{padding:0 11px;font-size:14px;gap:5px}.top{gap:8px}.top .pill.l .lb{display:none}}
